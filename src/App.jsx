@@ -153,9 +153,9 @@ return (
   <a
   href="/Jeevitha_Kumar_Resume.pdf"
   download
-  className="btn"
+  className="btn-outline"
 >
-  Download Resume
+  Download CV ↓
 </a>
 </div>
 
