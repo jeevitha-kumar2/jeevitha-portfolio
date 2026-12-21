@@ -1358,3 +1358,9 @@ html {
     padding: 22px 16px;
   }
 }
+.form-status {
+  color: #22d3ee;
+  text-align: center;
+  margin: 8px 0 0;
+  font-size: 14px;
+}

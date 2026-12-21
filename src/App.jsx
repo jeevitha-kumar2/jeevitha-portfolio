@@ -1,9 +1,38 @@
 import { useState, useEffect } from "react";
+import emailjs from "@emailjs/browser";
 import heroImg from './assets/hero.png'
 import './App.css'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [formStatus, setFormStatus] = useState("");
+
+const handleSubmit = async (event) => {
+  event.preventDefault();
+  setFormStatus("Sending...");
+
+  const formData = new FormData(event.currentTarget);
+
+  try {
+    await emailjs.send(
+      "service_cmg4jiv",
+      "template_jrip1ll",
+      {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        title: formData.get("subject"),
+        message: formData.get("message"),
+      },
+      "w6ZvdNEY4j9wwiXHN"
+    );
+
+    setFormStatus("Message sent successfully!");
+    event.target.reset();
+  } catch (error) {
+    console.error("EmailJS error:", error);
+    setFormStatus("Message could not be sent. Please try again.");
+  }
+};
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showTopButton, setShowTopButton] = useState(false);
   const [cursorPosition, setCursorPosition] = useState({
@@ -533,17 +562,11 @@ return (
 <div className="contact-form-container">
   <h3>Send Me a Message</h3>
 
-  <form
-    action="https://formsubmit.co/jeevithakumar2025@gmail.com"
-    method="POST"
-    className="contact-form"
-  >
-    <input
-      type="hidden"
-      name="_subject"
-      value="New Portfolio Contact Message"
-    />
-
+ <form
+  onSubmit={handleSubmit}
+  className="contact-form"
+>
+  
     <input
       type="text"
       name="name"
@@ -572,9 +595,12 @@ return (
       required
     ></textarea>
 
-    <button type="submit" className="btn">
-      Send Message →
-    </button>
+    <button type="submit" className="btn">Send Message →</button>
+    {formStatus && (
+  <p className="form-status" role="status">
+    {formStatus}
+  </p>
+)}
   </form>
 </div>
   <p className="contact-location">
