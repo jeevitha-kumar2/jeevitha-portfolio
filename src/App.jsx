@@ -530,6 +530,53 @@ return (
 
   </div>
 
+<div className="contact-form-container">
+  <h3>Send Me a Message</h3>
+
+  <form
+    action="https://formsubmit.co/jeevithakumar2025@gmail.com"
+    method="POST"
+    className="contact-form"
+  >
+    <input
+      type="hidden"
+      name="_subject"
+      value="New Portfolio Contact Message"
+    />
+
+    <input
+      type="text"
+      name="name"
+      placeholder="Your Name"
+      required
+    />
+
+    <input
+      type="email"
+      name="email"
+      placeholder="Your Email"
+      required
+    />
+
+    <input
+      type="text"
+      name="subject"
+      placeholder="Subject"
+      required
+    />
+
+    <textarea
+      name="message"
+      placeholder="Write your message..."
+      rows="5"
+      required
+    ></textarea>
+
+    <button type="submit" className="btn">
+      Send Message →
+    </button>
+  </form>
+</div>
   <p className="contact-location">
     📍 Bengaluru, Karnataka, India
   </p>
